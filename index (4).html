@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DropCode Simple — Live file and text sharing</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--card:#141d30;--input:#10172a;--text:#f1f5ff;--muted:#a5b4cf;--border:#34435f;--accent:#b4a2ff;--teal:#62e5d4;--red:#ffa0ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse at top left,#39236b66,transparent 55%),radial-gradient(ellipse at bottom right,#075b6266,transparent 55%),var(--bg)}main{max-width:1120px;margin:auto;padding:38px 22px 28px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:26px;letter-spacing:-1px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--teal);border:1px solid #387269;padding:5px 10px;border-radius:99px}.hero{padding:36px 0 24px}.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.1;letter-spacing:-2px;margin:0 0 14px}.hero h1 span{color:var(--accent)}p{color:var(--muted);margin:8px 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:25px;box-shadow:0 20px 60px #0003;min-width:0}.eyebrow{font-size:12px;letter-spacing:1.4px;color:var(--teal);font-weight:800}h2{font-size:25px;margin:5px 0 4px;letter-spacing:-.6px}button,input,textarea{font:inherit}button{border:0;border-radius:12px;cursor:pointer;color:var(--text);font-weight:750;padding:13px 18px}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.tabs{display:flex;background:var(--input);border-radius:13px;padding:4px;margin:18px 0;gap:4px}.tabs button{flex:1;background:transparent}.tabs button.active{background:#3c2e68;color:#d6caff}.drop{display:grid;place-items:center;text-align:center;min-height:160px;border:2px dashed var(--border);border-radius:16px;padding:18px;background:var(--input);cursor:pointer;overflow-wrap:anywhere}.drop.drag{border-color:var(--teal);background:#13323d}.drop strong{color:var(--text)}.drop .arrow{font-size:34px;color:var(--accent);line-height:1.3}.small{font-size:13px;color:var(--muted)}textarea,input{color:var(--text);background:var(--input);border:1px solid var(--border);border-radius:12px;padding:14px;width:100%}textarea{min-height:160px;resize:vertical}.primary{width:100%;margin-top:16px;background:linear-gradient(110deg,#7052e5,#9c4bcd)}.receive{background:linear-gradient(110deg,#087b91,#078678)}.secondary{background:var(--input);border:1px solid var(--border)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.codebox{background:var(--input);border:1px solid var(--border);border-radius:14px;margin-top:16px;padding:16px}.code{font-size:43px;letter-spacing:8px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}.codeinput{text-align:center;letter-spacing:9px;font-size:40px;font-weight:900;color:var(--teal);margin-top:6px}.status{font-size:14px;margin:14px 0 0;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}.status.error{color:var(--red)}.status.ok{color:var(--teal)}progress{width:100%;height:10px;accent-color:#6be0cf;margin-top:12px}.result{margin-top:16px;padding:15px;background:var(--input);border:1px solid var(--border);border-radius:14px;overflow-wrap:anywhere}.result pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font:14px/1.5 ui-monospace,monospace}.result button{margin-top:10px}.notice{font-size:13px;margin:22px 0 0;padding:14px 16px;background:#25223a;border:1px solid #514568;border-radius:14px;color:#e5dcff}footer{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}a{color:var(--teal)}[hidden]{display:none!important}@media(max-width:720px){main{padding:20px 14px}.grid{grid-template-columns:1fr}.panel{padding:19px}.hero{padding:25px 0 18px}.codeinput{font-size:34px}.tag{font-size:10px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">Drop<span>Code.</span></div><span class="tag">HTTPS LIVE RELAY</span></header>
+<section class="hero"><h1>Share anything.<br><span>Just four digits.</span></h1><p>Send a file or text to another device. No account, installation, or sender approval.</p></section>
+<div class="grid">
+<section class="panel" aria-labelledby="sendTitle">
+<div class="eyebrow">01 / SEND</div><h2 id="sendTitle">Send something</h2><p>Choose a file or enter text.</p>
+<div class="tabs"><button id="fileTab" class="active" type="button" aria-pressed="true">File</button><button id="textTab" type="button" aria-pressed="false">Text</button></div>
+<input id="file" type="file" hidden><button id="drop" class="drop" type="button"><span class="arrow">↑</span><strong id="fileName">Choose or drop a file</strong><span class="small" id="fileSize">Up to 100 MiB</span></button>
+<textarea id="text" hidden placeholder="Enter the text you want to share..." aria-label="Text to share"></textarea>
+<button id="send" class="primary" type="button">Generate share code</button>
+<div id="share" class="codebox" hidden><div class="small">Give this code to your recipient</div><div class="row"><div id="outCode" class="code"></div><button id="copyCode" class="secondary" type="button">Copy code</button></div><div class="small">Keep this tab open. One receiver per code.</div><button id="stop" class="secondary" type="button" style="margin-top:12px">Stop sharing</button></div>
+<p id="sendStatus" class="status" role="status" aria-live="polite">Ready to share.</p>
+</section>
+<section class="panel" aria-labelledby="receiveTitle">
+<div class="eyebrow">02 / RECEIVE</div><h2 id="receiveTitle">Receive something</h2><p>Enter the sender's four-digit code.</p>
+<label for="inCode" class="small">Share code</label><input id="inCode" class="codeinput" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" spellcheck="false">
+<button id="get" class="primary receive" type="button">Connect &amp; retrieve</button>
+<button id="cancel" class="secondary" type="button" style="margin-top:10px" hidden>Cancel</button>
+<progress id="progress" hidden aria-label="Download progress"></progress>
+<p id="getStatus" class="status" role="status" aria-live="polite">Waiting for a share code.</p>
+<div id="result" class="result" hidden><strong id="resultName"></strong><div id="resultSize" class="small"></div><pre id="resultText" hidden></pre><button id="download" class="primary receive" type="button">Download file</button><button id="copyText" class="secondary" type="button" hidden>Copy text</button></div>
+</section></div>
+<div class="notice"><strong>For non-sensitive content only.</strong> Files and text pass through the public Piping Server over HTTPS, not end-to-end encryption. Four-digit codes can be guessed. No account or server setup is needed, but the relay must be reachable on both devices. Shares are live, not stored for later download; keep the sender open until completion.</div>
+<footer>DropCode Simple · <a href="https://ppng.io/" target="_blank" rel="noopener noreferrer">Public relay: ppng.io</a> · Share window: up to 10 minutes</footer>
+</main>
+<script>
+'use strict';
+// Only configuration: public streaming HTTP relay. No API key, no libraries.
+const RELAY = 'https://ppng.io';
+const LIMIT = 100 * 1024 * 1024, TEXT_LIMIT = 1024 * 1024, WAIT = 10 * 60 * 1000;
+const MAGIC = 'DROP1';
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder('utf-8', {fatal:true});
+let mode='file', selected=null, sending=null, receiving=null, received=null;
+// Scope codes to the deployment URL, with /index.html and / treated equally.
+// This is a namespace, not a security secret.
+function namespace(){
+  let path = location.pathname.replace(/\/index\.html$/i,'/').replace(/\/+$/,'');
+  let s = location.origin + path, h=2166136261;
+  for(let i=0;i<s.length;i++) h=Math.imul(h^s.charCodeAt(i),16777619);
+  return (h>>>0).toString(16).padStart(8,'0');
+}
+function url(code){return RELAY + '/dropcode-simple-v1-' + namespace() + '-' + code;}
+function randomCode(){let n; do{n=crypto.getRandomValues(new Uint16Array(1))[0];}while(n>=60000);return String(n%10000).padStart(4,'0');}
+function status(id,msg,style=''){const e=$(id);e.textContent=msg;e.className='status'+(style?' '+style:'');}
+function size(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(2)+' MiB';}
+function choose(file){if(sending)return;selected=file||null;$('fileName').textContent=selected?selected.name:'Choose or drop a file';$('fileSize').textContent=selected?size(selected.size):'Up to 100 MiB';}
+function tab(next){if(sending)return;mode=next;for(const [id,is] of [['fileTab',next==='file'],['textTab',next==='text']]){$(id).classList.toggle('active',is);$(id).setAttribute('aria-pressed',String(is));}$('drop').hidden=next!=='file';$('text').hidden=next!=='text';}
+$('fileTab').onclick=()=>tab('file');$('textTab').onclick=()=>tab('text');$('drop').onclick=()=>$('file').click();$('file').onchange=()=>choose($('file').files[0]);
+$('drop').ondragover=e=>{e.preventDefault();if(!sending)$('drop').classList.add('drag');};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');choose(e.dataTransfer.files[0]);};
+function pack(payload,kind,name){
+  const header=enc.encode(JSON.stringify({kind,name,size:payload.size}));
+  if(header.length>8192)throw Error('Filename is too long.');
+  const prefix=new Uint8Array(9);prefix.set(enc.encode(MAGIC));new DataView(prefix.buffer).setUint32(5,header.length);
+  // text/plain is a CORS-safelisted content type; Blob preserves the raw bytes.
+  return new Blob([prefix,header,payload],{type:'text/plain'});
+}
+async function unpack(blob){
+  if(blob.size<9)throw Error('Invalid or expired transfer. Generate a new code.');
+  const prefix=new Uint8Array(await blob.slice(0,9).arrayBuffer());
+  if(dec.decode(prefix.slice(0,5))!==MAGIC)throw Error('Invalid relay response. Generate a new code.');
+  const length=new DataView(prefix.buffer).getUint32(5);
+  if(length<1||length>8192||9+length>blob.size)throw Error('Invalid transfer header.');
+  const header=JSON.parse(dec.decode(await blob.slice(9,9+length).arrayBuffer()));
+  const payload=blob.slice(9+length);
+  if(!['file','text'].includes(header.kind)||typeof header.name!=='string'||!Number.isSafeInteger(header.size)||header.size!==payload.size||payload.size>(header.kind==='text'?TEXT_LIMIT:LIMIT))throw Error('Incomplete or invalid transfer. Please try again.');
+  return {header,payload};
+}
+function lockSend(on){for(const id of ['send','fileTab','textTab','drop','file','text'])$(id).disabled=on;$('stop').disabled=!on;}
+function lockGet(on){$('get').disabled=on;$('inCode').disabled=on;$('cancel').hidden=!on;}
+async function copy(value,id){try{await navigator.clipboard.writeText(value);status(id,'Copied to clipboard.','ok');}catch{status(id,'Clipboard unavailable. Select and copy manually.','error');}}
+$('copyCode').onclick=()=>copy($('outCode').textContent,'sendStatus');
+$('copyText').onclick=()=>copy($('resultText').textContent,'getStatus');
+$('send').onclick=async()=>{
+ if(sending)return;
+ let payload,name;
+ if(mode==='file') {if(!selected){status('sendStatus','Choose a file first.','error');return;}payload=selected;name=selected.name;if(payload.size>LIMIT){status('sendStatus','File exceeds 100 MiB.','error');return;}}
+ else {const text=$('text').value;if(!text.length){status('sendStatus','Enter text first.','error');return;}payload=new Blob([text]);name='shared-text.txt';if(payload.size>TEXT_LIMIT){status('sendStatus','Text exceeds 1 MiB.','error');return;}}
+ const controller=new AbortController(), code=randomCode(), job={controller,reason:''};sending=job;
+ lockSend(true);$('share').hidden=false;$('outCode').textContent=code;status('sendStatus','Opening relay. Share the code; waiting for the receiver...');
+ const timeout=setTimeout(()=>{job.reason='Share timed out. Generate a new code.';controller.abort();},WAIT);
+ try{
+  const response=await fetch(url(code),{method:'POST',body:pack(payload,mode,name),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('Relay rejected this code (HTTP '+response.status+'). Generate a new code.');
+  let log='';
+  if(response.body){const reader=response.body.getReader(), decoder=new TextDecoder();while(true){const {done,value}=await reader.read();if(done)break;log+=decoder.decode(value,{stream:true});if(/start sending|receiver was connected|receivers? .*connected/i.test(log))status('sendStatus','Receiver connected. Transferring '+size(payload.size)+'...');if(log.length>65536)throw Error('Unexpected relay response.');}log+=decoder.decode();}
+  else log=await response.text();
+  if(/\[ERROR\]/i.test(log)||!/sent successfully|sending successful|received successfully/i.test(log))throw Error('Relay did not confirm completion. '+log.slice(-240));
+  status('sendStatus','Transfer complete. Generate a new code to share again.','ok');
+ }catch(e){status('sendStatus',controller.signal.aborted?(job.reason||'Sharing cancelled.'):'Unable to share: '+e.message+' Check that ppng.io is reachable.','error');}
+ finally{clearTimeout(timeout);if(sending===job){sending=null;lockSend(false);$('share').hidden=true;}}
+};
+$('stop').onclick=()=>{if(sending){sending.reason='Sharing cancelled.';sending.controller.abort();}};
+$('inCode').oninput=()=>{$('inCode').value=$('inCode').value.replace(/\D/g,'').slice(0,4);};$('inCode').onkeydown=e=>{if(e.key==='Enter')$('get').click();};
+$('get').onclick=async()=>{
+ if(receiving)return;const code=$('inCode').value;if(!/^\d{4}$/.test(code)){status('getStatus','Enter exactly four digits.','error');return;}
+ const controller=new AbortController(),job={controller,reason:''};receiving=job;received=null;$('result').hidden=true;lockGet(true);
+ const progress=$('progress');progress.hidden=false;progress.removeAttribute('value');status('getStatus','Waiting for sender on the HTTPS relay...');
+ const timeout=setTimeout(()=>{job.reason='Connection timed out. Check the code and keep the sender open.';controller.abort();},WAIT);
+ try{
+  const response=await fetch(url(code),{method:'GET',signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('Relay returned HTTP '+response.status+'. Generate a new code.');
+  const total=Number(response.headers.get('content-length'))||0, max=LIMIT+8201;
+  if(total>max)throw Error('Incoming file exceeds the size limit.');
+  let blob;
+  if(response.body){const reader=response.body.getReader(),parts=[];let count=0;while(true){const {done,value}=await reader.read();if(done)break;count+=value.length;if(count>max)throw Error('Incoming file exceeds the size limit.');parts.push(value);if(total){progress.max=total;progress.value=count;}status('getStatus','Receiving '+size(count)+(total?' / '+size(total):'')+'...');}blob=new Blob(parts);}
+  else blob=await response.blob();
+  if(blob.size>max)throw Error('Incoming file exceeds the size limit.');
+  received=await unpack(blob);$('resultName').textContent=received.header.name;$('resultSize').textContent=size(received.payload.size);const isText=received.header.kind==='text';$('resultText').hidden=!isText;$('copyText').hidden=!isText;$('resultText').textContent=isText?await received.payload.text():'';$('download').textContent=isText?'Download text':'Download file';$('result').hidden=false;status('getStatus','Received successfully. Your content is ready.','ok');
+ }catch(e){controller.abort();status('getStatus',job.reason||('Unable to retrieve: '+e.message+' Check code, sender and relay access.'),'error');}
+ finally{clearTimeout(timeout);if(receiving===job){receiving=null;lockGet(false);progress.hidden=true;}}
+};
+$('cancel').onclick=()=>{if(receiving){receiving.reason='Retrieval cancelled.';receiving.controller.abort();}};
+$('download').onclick=()=>{if(!received)return;const link=document.createElement('a'),objectURL=URL.createObjectURL(received.payload);link.href=objectURL;link.download=received.header.name.replace(/[\\/\x00-\x1f\x7f]/g,'_')||'download';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);};
+window.addEventListener('pagehide',()=>{sending?.controller.abort();receiving?.controller.abort();});
+</script></body></html>
